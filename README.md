@@ -1,2 +1,60 @@
-# obd2-ai-diagnostics
-OBD2 diagnostic application with AI analysis (Grok/xAI). Python prototype + Flutter mobile skeleton.
+# OBD2 AI Diagnostics
+
+Приложение для диагностики автомобиля через OBD2 (ELM327) с анализом на базе ИИ (Grok / xAI API).
+
+## Архитектура
+
+```
+[Автомобиль OBD2] ↔ [ELM327 Bluetooth/USB/WiFi] ↔ [Приложение]
+                                              ↓
+                                    [Чтение PID / DTC]
+                                              ↓
+                                    [ИИ-анализ (Grok API)]
+                                              ↓
+                                    [Понятный отчёт + рекомендации]
+```
+
+### Компоненты
+
+- **Python-прототип** (`python/`): быстрый запуск на ноутбуке/Raspberry Pi через USB или Bluetooth-адаптер. Использует `python-obd`.
+- **Flutter-мобильное приложение** (`flutter/`): кроссплатформенное (Android + iOS). Поддержка BLE-адаптеров через пакет `obd2`.
+- **ИИ-слой**: отправка кодов ошибок + live-данных в Grok (или любой OpenAI-совместимый API). Офлайн-база основных DTC.
+
+## Быстрый старт (Python)
+
+```bash
+cd python
+pip install -r requirements.txt
+export XAI_API_KEY="your-key-from-console.x.ai"
+python obd_ai.py --demo          # без машины
+# или
+python obd_ai.py                 # автоподключение к адаптеру
+```
+
+## Мобильное приложение
+
+```bash
+cd flutter
+flutter pub get
+flutter run
+```
+
+Требуется:
+- ELM327-совместимый адаптер (рекомендуется BLE).
+- Ключ API xAI (или OpenAI).
+
+## Функции
+
+- Чтение DTC (текущие / pending / permanent)
+- Live-данные: RPM, скорость, температура ОЖ, MAF, топливные тримы и др.
+- ИИ-объяснение кода: серьёзность, возможные причины, шаги проверки
+- История сессий
+- Демо-режим
+
+## Безопасность
+
+Никогда не отправляйте VIN в открытые API без маскировки. Приложение по умолчанию маскирует идентификаторы.
+
+## Лицензия
+
+MIT
